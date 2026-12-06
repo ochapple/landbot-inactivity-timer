@@ -4,7 +4,7 @@
    - Controlled-input safe typing (native setter + real InputEvent)
    - Preserves original telemetry & behavior
    - Deterministic EXIT_PHRASE, UI echo fallback, status chip (v10 styling)
-   - Refactor: splash overlay removed; 15s countdown appears on the green status chip
+   - 15s countdown warning shown on the status chip
 */
 (function () {
   'use strict';
@@ -444,7 +444,7 @@
     if (chip) chip.textContent = text;
   }
 
-  // REFACTORED: no overlay; start 15s countdown on the chip
+  // Start the 15s countdown on the status chip
   function showWarning() {
     if (warningShown || !isActive) return;
     warningShown = true;
@@ -470,8 +470,6 @@
   }
 
   function hideWarning() {
-    const n = document.getElementById('inactivity-warning'); // no longer used; harmless if present
-    if (n) n.remove();
     if (countdownInterval) clearInterval(countdownInterval);
     warningShown = false;
     setCD('warning_shown', false);
